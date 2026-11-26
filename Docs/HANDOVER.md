@@ -1,13 +1,29 @@
-# Bootstrap handover
+# Aktuális handover – S01 indulás
 
-Thread: MAIN (tervezés, Munka projekt)
-Status: CLOSURE / READY FOR MIGRATION
-Slice: S01 még nem indult el.
-Reviewed implementation commit: nincs.
-Build/test: nincs alkalmazáskód, nem futott.
+- **Forrásbeszélgetés:** MAIN (C# Engineering Lab, 2026-11-26)
+- **Következő thread:** `S01-T01`
+- **Állapot:** első gyakorlófeladat előkészítve; a scope közösen finomítható, a slice még nincs lezárva
+- **Branch:** `main`
+- **Utolsó ellenőrzött implementációs commit:** nincs – még nem készült alkalmazáskód
+- **Utolsó ellenőrzött bootstrap commit:** `02f0edbc8126dea40e273c9ed1141a0b5df2a0cc`
+- **S01 feladat dokumentációs commit:** `22c50db105f0a085f92c2a0eb11f56355abb9a9a`
+- **Build / teszt:** nem futott; nincs még solution vagy alkalmazáskód
 
-A közös koncepció elfogadott: külön ChatGPT Project, böngészős mentorálás és GitHub review, saját kezű Visual Studio implementáció, közös solution bővíthető projektekkel. Nincs CLI, KB, merev tanmenet vagy hosszú távú alkalmazásprojekt. A cél rövid időn belül magabiztosabb C# használat és senior gondolkodás. Console/WPF/Web API, design patterns és best practice-ek igény szerint. Az első 1–2 slice alakítja a folytatást.
+## Kontextus és döntések
 
-Következő konkrét lépés: az új ChatGPT projekt MAIN beszélgetésében olvassuk be a README.md, WORKFLOW.md, LEARNING_MAP.md és ezt a dokumentumot, ellenőrizzük a repository HEAD-et, majd közösen alakítsuk ki S01 rövid feladatát. A solutiont és első projektet a tanuló hozza létre. A pontos .NET/Visual Studio verziót a helyi környezethez és célhoz igazítva egyeztetjük.
+A korábbi Munka projektben elfogadott böngészős mentorálási mód érvényes. A felhasználó Visual Studióban önállóan tervezi, implementálja, buildeli, teszteli és javítja a kódot; a mentor feladatot ad, fokozatosan segít, GitHub commitot review-z és a repo tanulási dokumentációját karbantartja. Nincs CLI-agent, KB-integráció, előre rögzített tanmenet vagy nagy projekt. Az első 1–2 slice tapasztalatait felhasználjuk a módszer javítására.
 
-A korábbi Practice repo opcionális szakmai referencia, nem kötelező függőség. Nem történt implementációs segítség vagy tudásfelmérés az új labban.
+Az S01 induló javaslata: kisméretű, memóriában működő tárgyaló-időpontfoglalás konzolos projektben. A cél a Core C#, OOP, kollekciók, validáció és kóddöntések feltérképezése. A részletek és elfogadási esetek: [S01/TASK.md](Slices/S01/TASK.md).
+
+## Ami kész / ami még nyitott
+
+- Kész: alapdokumentáció átolvasva; repository ellenőrizve; induló S01/TASK.md rögzítve.
+- Nyitott: feladat rövid egyeztetése; `CSharpEngineeringLab` solution és első konzolos projekt létrehozása Visual Studióban; foglalásmodell és működés megírása; helyi ellenőrzés; commit/push; statikus review.
+- **Segítség mértéke:** eddig kizárólag feladatkijelölés és dokumentáció, gyakorlókódot a mentor nem írt.
+- **Tudásfelmérés:** még nincs igazolt bizonyíték, a Learning Map állapotai továbbra is felméretlenek.
+
+## Következő konkrét lépés
+
+A felhasználó létrehozza az `S01-T01` threadet, ott a mentor újra ellenőrzi a repo HEAD-et és a TASK-ot. A felhasználó megkezdi a solution és a Console App projekt létrehozását, majd az első sikeres foglalás és egy ütközés felismerésének implementálását. Kérdés esetén a mentor rávezet, nem veszi át az implementációt. A feladat scope-ja az első visszajelzés alapján változtatható.
+
+A MAIN a hosszabb távú koordináció helye marad, **MAIN thread váltása nem a slice closure-je**.
