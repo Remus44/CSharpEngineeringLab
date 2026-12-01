@@ -61,21 +61,10 @@ do
             }
             break;
         case "2":
-            Console.WriteLine("List of existing user appointments:");
-            Console.WriteLine();
-            Dictionary<string, HashSet<Appointment>> meetings = bookingService.GetAppointments(currentUser.Email, meetingRooms);
-            foreach (string id in meetings.Keys)
-            {
-                var currentRoomMeetings = meetings[id];
-                Console.WriteLine("Meetings in " + id + " meeting room:");
-                foreach (var app in currentRoomMeetings)
-                {
-                    Console.WriteLine("Start time: " + app.StartTime + " / End time: " +app.EndTime);
-                }
-                Console.WriteLine();
-            }
+            ListAppointments(bookingService.GetAppointments(currentUser.Email, meetingRooms), currentUser);
             break;
-        case "3":
+        case "3":            
+            DeleteAppointment(bookingService, currentUser, meetingRooms);
             break;
         case "9":
             Console.Clear();
@@ -208,4 +197,55 @@ static Appointment? CreateAppointment(string email, string meetingRoomId)
     }
 
     return appointment;
+}
+
+static void ListAppointments(Dictionary<string, HashSet<Appointment>> meetings, User? user)
+{
+    Console.WriteLine("List of " + user.Name + " appointments:");
+    Console.WriteLine();
+    foreach (string id in meetings.Keys)
+    {
+        var currentRoomMeetings = meetings[id];
+        Console.WriteLine("Meetings in " + id + " meeting room:");
+        foreach (var app in currentRoomMeetings)
+        {
+            Console.WriteLine("Id: " + app.Id + " / Start time: " + app.StartTime + " / End time: " + app.EndTime);
+        }
+        Console.WriteLine();
+    }
+}
+
+static void DeleteAppointment(BookingService bookingService, User user, HashSet<MeetingRoom> meetingRooms)
+{
+    ListAppointments(bookingService.GetAppointments(user.Email, meetingRooms), user);
+    Console.WriteLine();
+    Console.WriteLine("Enter the Id of the meeting room you would like to delete from:");
+    string meetingRoomId = Console.ReadLine() ?? string.Empty;
+    if (string.IsNullOrEmpty(meetingRoomId) || !meetingRooms.Any(m => m.Id.Equals(meetingRoomId)))
+    {
+        Console.WriteLine("Invalid meeting room ID!");
+        return;
+    }
+
+    Console.WriteLine();
+    Console.WriteLine("Enter the Id of the appointment you would like to delete:");
+    string idStr = Console.ReadLine() ?? string.Empty;
+    int idNum;
+    if (string.IsNullOrEmpty(idStr) || !int.TryParse(idStr, out idNum))
+    {
+        Console.WriteLine("Invalid ID!");
+        return;
+    }
+
+    MeetingRoom? meetingRoom = meetingRooms.FirstOrDefault(m => m.Id.Equals(meetingRoomId) && (m.Appointments.Any(a => a.Id == idNum)));
+
+    bool result = bookingService.DeleteAppointment(idNum, meetingRoom);
+    if (result)
+    {
+        Console.WriteLine("Appointment " + idNum + " of meeting room " + meetingRoomId + " has been removed.");
+    }
+    else
+    {
+        Console.WriteLine("Failed to remove appointment " + idNum + " of meeting room " + meetingRoomId + "!");
+    }
 }

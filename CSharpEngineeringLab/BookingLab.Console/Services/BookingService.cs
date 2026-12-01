@@ -1,8 +1,10 @@
 ﻿using BookingLab.Console.Models;
+using BookingLab.Console.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace BookingLab.Console.Services
@@ -15,7 +17,7 @@ namespace BookingLab.Console.Services
         {
             // check person's already existing appointments
             var personAppointments = meetingRoom.Appointments.Where(a => a.PersonEmail.Equals(person.Email));
-            var matchingAppointments = personAppointments.Count() > 0 ? personAppointments.Where(a => 
+            var matchingAppointments = personAppointments.Any() ? personAppointments.Where(a => 
                 a.StartTime.Equals(appointment.StartTime) &&
                 a.EndTime.Equals(appointment.EndTime)) : null;
 
@@ -36,6 +38,12 @@ namespace BookingLab.Console.Services
             }
 
             // all clear, book the appointment
+            int id = Generator.GenerateID();
+            while (meetingRoom.Appointments.Any(a => a.Id == id))
+            {
+                id = Generator.GenerateID();
+            }
+            appointment.Id = id;
             meetingRoom.Appointments.Add(appointment);
             return true;
         }
@@ -52,6 +60,17 @@ namespace BookingLab.Console.Services
                 }
             }
             return allMeetings;
+        }
+
+        public bool DeleteAppointment(int id, MeetingRoom? meetingRoom)
+        {
+            if (meetingRoom == null) 
+            {
+                return false; 
+            }
+            Appointment appointmentToRemove = meetingRoom.Appointments.First(a => a.Id == id);
+            meetingRoom.Appointments.Remove(appointmentToRemove);
+            return true;
         }
     }
 }
