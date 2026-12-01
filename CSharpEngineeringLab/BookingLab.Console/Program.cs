@@ -12,80 +12,92 @@ string choice;
 
 BookingService bookingService = new BookingService();
 User? currentUser = null;
-do
+try
 {
-    Console.Clear();
-    Console.WriteLine("Please login to use the booking application!");
-    currentUser = SetUser();
-} while (currentUser == null);
-
-do
-{
-    Console.Clear();
-    Console.WriteLine("user: " + currentUser?.Name + " === e-mail:" + currentUser?.Email);
-    Console.WriteLine();
-    Console.WriteLine("=== Booking Menu ===");
-    Console.WriteLine("1. Book an appointment");
-    Console.WriteLine("2. List user appointments");
-    Console.WriteLine("3. Delete appointment");
-    Console.WriteLine();
-    Console.WriteLine("0. Quit");
-    Console.WriteLine("9. Switch user");
-    Console.Write("\nYour choice: ");
-
-    choice = Console.ReadLine() ?? "0";
-
-    switch (choice)
+    do
     {
-        case "1":
-            string selectedMeetingRoom = SelectMeetingRoom(meetingRooms);
-            if (!string.IsNullOrEmpty(selectedMeetingRoom))
-            {
-                Appointment? appointment = CreateAppointment(currentUser.Email, selectedMeetingRoom);
-                if (appointment != null)
-                {                    
-                    bool isCreated = bookingService.MakeReservation(
-                        currentUser,
-                        meetingRooms.First(m => m.Id.Equals(selectedMeetingRoom, StringComparison.Ordinal)),
-                        appointment);
+        Console.Clear();        
+        Console.WriteLine("Please login to use the booking application!");
+        currentUser = SetUser();
+    } while (currentUser == null || string.IsNullOrEmpty(currentUser.Name) || string.IsNullOrEmpty(currentUser.Email));
 
-                    if (isCreated)
+    do
+    {
+        Console.Clear();
+        Console.WriteLine("user: " + currentUser?.Name + " === e-mail:" + currentUser?.Email);
+        Console.WriteLine();
+        Console.WriteLine("=== Booking Menu ===");
+        Console.WriteLine("1. Book an appointment");
+        Console.WriteLine("2. List user appointments");
+        Console.WriteLine("3. Delete appointment");
+        Console.WriteLine();
+        Console.WriteLine("0. Quit");
+        Console.WriteLine("9. Switch user");
+        Console.Write("\nYour choice: ");
+
+        choice = Console.ReadLine() ?? "0";
+
+        switch (choice)
+        {
+            case "1":
+                string selectedMeetingRoom = SelectMeetingRoom(meetingRooms);
+                if (!string.IsNullOrEmpty(selectedMeetingRoom))
+                {
+                    Appointment? appointment = CreateAppointment(currentUser.Email, selectedMeetingRoom);
+                    if (appointment != null)
                     {
-                        Console.WriteLine("Reservation created!");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Failed to create reservation!");
+                        bool isCreated = bookingService.MakeReservation(
+                            currentUser,
+                            meetingRooms.First(m => m.Id.Equals(selectedMeetingRoom, StringComparison.Ordinal)),
+                            appointment);
+
+                        if (isCreated)
+                        {
+                            Console.WriteLine("Reservation created!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Failed to create reservation!");
+                        }
                     }
                 }
-            }
-            break;
-        case "2":
-            ListAppointments(bookingService.GetAppointments(currentUser.Email, meetingRooms), currentUser);
-            break;
-        case "3":            
-            DeleteAppointment(bookingService, currentUser, meetingRooms);
-            break;
-        case "9":
-            Console.Clear();
-            Console.WriteLine("Switching user:");
-            currentUser = SetUser();
-            break;
-        case "0":
-            Console.WriteLine("Exit!");
-            break;
-        default:
-            Console.WriteLine("Not a valid option. Try again.");
-            break;
-    }
+                break;
+            case "2":
+                ListAppointments(bookingService.GetAppointments(currentUser.Email, meetingRooms), currentUser);
+                break;
+            case "3":
+                DeleteAppointment(bookingService, currentUser, meetingRooms);
+                break;
+            case "9":
+                do
+                {
+                    Console.Clear();                   
+                    Console.WriteLine("Switching user:");
+                    currentUser = SetUser();
+                }
+                while (currentUser == null || string.IsNullOrEmpty(currentUser.Name) || string.IsNullOrEmpty(currentUser.Email));
+                break;
+            case "0":
+                Console.WriteLine("Exit!");
+                break;
+            default:
+                Console.WriteLine("Not a valid option. Try again.");
+                break;
+        }
 
-    if (choice != "0")
-    {
-        Console.WriteLine("\nPress any key to return...");
-        Console.ReadKey();
-    }
+        if (choice != "0")
+        {
+            Console.WriteLine("\nPress any key to return...");
+            Console.ReadKey();
+        }
 
-} while (choice != "0");
+    } while (choice != "0");
+}
+catch (Exception e)
+{
+    Console.WriteLine("Critical program error: ");
+    Console.WriteLine(e.Message);
+}
 
 static User? SetUser()
 {
@@ -205,7 +217,7 @@ static void ListAppointments(Dictionary<string, HashSet<Appointment>> meetings, 
     Console.WriteLine();
     foreach (string id in meetings.Keys)
     {
-        var currentRoomMeetings = meetings[id];
+        var currentRoomMeetings = meetings[id].ToList().OrderBy(m => m.StartTime);
         Console.WriteLine("Meetings in " + id + " meeting room:");
         foreach (var app in currentRoomMeetings)
         {
