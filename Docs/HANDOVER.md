@@ -1,29 +1,19 @@
-# Aktuális handover – S01 indulás
+# Aktuális handover – S01 javítási kör
 
-- **Forrásbeszélgetés:** MAIN (C# Engineering Lab, 2026-11-26)
-- **Következő thread:** `S01-T01`
-- **Állapot:** solution és konzolos projekt létrehozva, feladatleírás az Exercises mappában elérhető; a scope közösen finomítható, a slice még nincs lezárva
-- **Branch:** `main`
-- **Utolsó ellenőrzött implementációs commit:** `c370812f67ace4f0c63ae5cd0a7d3214ca257d28` – solution item és feladatfájl átnevezése ellenőrizve, funkcionális kódreview még nincs
-- **Utolsó ellenőrzött bootstrap commit:** `02f0edbc8126dea40e273c9ed1141a0b5df2a0cc`
-- **S01 feladat dokumentációs commit:** `22c50db105f0a085f92c2a0eb11f56355abb9a9a`
-- **Build / teszt:** helyi eredmény még nincs jelentve
+- **Aktív thread:** S01-T01
+- **Állapot:** CONTINUE; funkcionális alap elkészült, R01/R02 statikus review megtörtént, javítási csomag 01 nyitott.
+- **Aktív branch:** S01 (kiinduló branch: main)
+- **Utolsó ellenőrzött implementációs commit:** `39c8217bb836272c19ecb989c3c2718a68f97e43`
+- **Build / teszt:** felhasználói beszámoló szerint az alap működik; teljes helyi build/elfogadási eredmény még nincs rögzítve. Mentor nem futtatott tesztet.
 
-## Kontextus és döntések
+## Kontextus
+A tanuló Visual Studióban saját kezűleg implementál, futtat, tesztel és refaktorál; a mentor böngészőből review-z, rávezet és dokumentál. Nincs CLI-agent, KB vagy kötelező merev tanmenet. Az első 1–2 slice után a módszer közösen értékelendő.
 
-A korábbi Munka projektben elfogadott böngészős mentorálási mód érvényes. A felhasználó Visual Studióban önállóan tervezi, implementálja, buildeli, teszteli és javítja a kódot; a mentor feladatot ad, fokozatosan segít, GitHub commitot review-z és a repo tanulási dokumentációját karbantartja. Nincs CLI-agent, KB-integráció, előre rögzített tanmenet vagy nagy projekt. Az első 1–2 slice tapasztalatait felhasználjuk a módszer javítására.
+## Kész és nyitott
+- Kész: solution, BookingLab.Console, Exercises solution item, foglalás/ütközés, saját foglalások listázása, törlés, felhasználóváltás, időrendi megjelenítés; R01 és R02 statikus értékelés.
+- Nyitott: B04 tulajdonos-ellenőrzés, B05 biztonságos törlés, B02 service intervallum-validáció, B06 ID-generálás; később hibajelzés, refaktorálás, tanulási témák és elfogadási ellenőrzés.
+- Segítség: első implementáció önálló, internetes segédletekkel; utána mentor review és rávezetés; mentor forráskódot nem módosított.
+- Tanulási megfigyelések: helyes átfedésvizsgálat, LINQ, kompozíció, referencia-szemantika és megjelenítés újrafelhasználása; további mélyítés a review alapján. Learning Map formális értékelése closure előtt.
 
-Az S01 induló javaslata: kisméretű, memóriában működő tárgyaló-időpontfoglalás konzolos projektben. A cél a Core C#, OOP, kollekciók, validáció és kóddöntések feltérképezése. A részletek és elfogadási esetek: [S01/S01_TASK.md](Slices/S01/S01_TASK.md).
-
-## Ami kész / ami még nyitott
-
-- Kész: alapdokumentáció átolvasva; repository ellenőrizve; induló S01/S01_TASK.md rögzítve; solution és BookingLab.Console létrehozva; Exercises solution folder az eredeti feladatfájlra mutat.
-- Nyitott: feladat rövid egyeztetése; foglalásmodell és működés megírása; helyi ellenőrzés; commit/push; statikus review.
-- **Segítség mértéke:** eddig kizárólag feladatkijelölés és dokumentáció, gyakorlókódot a mentor nem írt.
-- **Tudásfelmérés:** még nincs igazolt bizonyíték, a Learning Map állapotai továbbra is felméretlenek.
-
-## Következő konkrét lépés
-
-A felhasználó létrehozza az `S01-T01` threadet, ott a mentor újra ellenőrzi a repo HEAD-et és a TASK-ot. A felhasználó a már létrehozott BookingLab.Console projektben megkezdi az első sikeres foglalás és egy ütközés felismerésének implementálását. Kérdés esetén a mentor rávezet, nem veszi át az implementációt. A feladat scope-ja az első visszajelzés alapján változtatható.
-
-A MAIN a hosszabb távú koordináció helye marad, **MAIN thread váltása nem a slice closure-je**.
+## Következő lépés
+A tanuló a [S01_TASK.md](Slices/S01/S01_TASK.md) aktuális javítási csomagját végzi, kezdve B04/B05-tel. Helyi ellenőrzés és push után mentor re-review. Részletes előzmények: [S01_REVIEW.md](Slices/S01/S01_REVIEW.md). MAIN koordinációs thread, nincs thread váltás vagy slice closure.
