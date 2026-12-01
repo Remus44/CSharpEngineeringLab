@@ -1,4 +1,4 @@
-# Kooperációs megállapodás v1.0
+# Kooperációs megállapodás v1.1
 
 ## Cél és szerepek
 A cél a meglévő C#/.NET tudás gyors aktiválása, elmélyítése és önálló alkalmazása, nem egy nagy alkalmazás leszállítása. A tanuló Visual Studióban tervez, implementál, futtat, tesztel és refaktorál. A mentor a dedikált ChatGPT projekt böngészős beszélgetéseiben ad feladatot, magyaráz, rávezet, ellenőriz és dokumentál. Nincs CLI-agent vagy KB-integráció. A mentor csak külön kérésre módosít gyakorló forráskódot.
@@ -37,3 +37,7 @@ Váltás előtt a mentor a Docs/HANDOVER.md állapotát frissíti, szükség ese
 
 ## Dokumentáció
 A slice dokumentumai: `Docs/Slices/Sxx/Sxx_TASK.md` és `Docs/Slices/Sxx/Sxx_REVIEW.md`; csak az adott slice indulásakor/értékelésekor készülnek. A slice-azonosító a fájlnév része (pl. `S01_TASK.md`), hogy a Visual Studio `Exercises` virtuális solution mappájában egyértelműen megkülönböztethetők legyenek. A feladatleírás eredeti fájljára hivatkozunk Solution Itemként, másolat nélkül; a tanuló adja hozzá a solutionhöz. A háttérdokumentumokat nem szükséges hozzáadni. A LEARNING_MAP tématérkép, nem határidős terv; a LEARNING_LOG megfigyeléseket tartalmaz, a COOKBOOK a tényleges futtatható referenciák mutatója. A nyilvános repóba személyes, bizalmas vagy érzékeny adat nem kerül. A mentor nem állítja, hogy lokális változást lát vagy tesztet futtatott, ha ez nem történt meg.
+
+
+### Review-körök követése
+Minden érdemi review után a mentor az aktív slice branch-en frissíti a TASK dokumentumot: eredeti követelmények megőrzése, aktuális állapot, azonosítózott kötelező javítások, ellenőrizhető elfogadási feltételek, későbbi/opcionális tételek elkülönítése. A REVIEW az ellenőrzött commit SHA-khoz kötött körönkénti megállapítások és tanulságok naplója; a végrehajtandó feladatlista elsődleges helye a TASK. Tételek csak igazolt re-review vagy dokumentált futtatási eredmény alapján jelölhetők késznek, az igazolás típusa feltüntetendő. Érdemi checkpointnál a HANDOVER is frissül. A mentor dokumentációs commitjait az aktív munkabranchen végzi, a tanuló pull-lal szinkronizál; a main-be integrálás külön egyeztetett lépés. Az új thread az aktív branch dokumentációját és HEAD-jét ellenőrzi, nem feltételezi, hogy main az implementációs branch.
