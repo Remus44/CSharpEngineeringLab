@@ -204,7 +204,7 @@ static Appointment? CreateAppointment(string email, string meetingRoomId)
 
     if (appointment.StartTime >= appointment.EndTime)
     {
-        Console.WriteLine("Start time msut be sooner than end time!");
+        Console.WriteLine("Start time must be sooner than end time!");
         return null;
     }
 
@@ -221,7 +221,7 @@ static void ListAppointments(Dictionary<string, HashSet<Appointment>> meetings, 
         Console.WriteLine("Meetings in " + id + " meeting room:");
         foreach (var app in currentRoomMeetings)
         {
-            Console.WriteLine("Id: " + app.Id + " / Start time: " + app.StartTime + " / End time: " + app.EndTime);
+            Console.WriteLine("Id: " + app.Guid + " / Start time: " + app.StartTime + " / End time: " + app.EndTime);
         }
         Console.WriteLine();
     }
@@ -242,22 +242,21 @@ static void DeleteAppointment(BookingService bookingService, User user, HashSet<
     Console.WriteLine();
     Console.WriteLine("Enter the Id of the appointment you would like to delete:");
     string idStr = Console.ReadLine() ?? string.Empty;
-    int idNum;
-    if (string.IsNullOrEmpty(idStr) || !int.TryParse(idStr, out idNum))
+    if (string.IsNullOrEmpty(idStr))
     {
         Console.WriteLine("Invalid ID!");
         return;
     }
 
-    MeetingRoom? meetingRoom = meetingRooms.FirstOrDefault(m => m.Id.Equals(meetingRoomId) && (m.Appointments.Any(a => a.Id == idNum)));
+    MeetingRoom? meetingRoom = meetingRooms.FirstOrDefault(m => m.Id.Equals(meetingRoomId) && (m.Appointments.Any(a => a.Guid == idStr)));
 
-    bool result = bookingService.DeleteAppointment(idNum, meetingRoom);
+    bool result = bookingService.DeleteAppointment(idStr, meetingRoom, user);
     if (result)
     {
-        Console.WriteLine("Appointment " + idNum + " of meeting room " + meetingRoomId + " has been removed.");
+        Console.WriteLine("Appointment " + idStr + " of meeting room " + meetingRoomId + " has been removed.");
     }
     else
     {
-        Console.WriteLine("Failed to remove appointment " + idNum + " of meeting room " + meetingRoomId + "!");
+        Console.WriteLine("Failed to remove appointment " + idStr + " of meeting room " + meetingRoomId + "!");
     }
 }

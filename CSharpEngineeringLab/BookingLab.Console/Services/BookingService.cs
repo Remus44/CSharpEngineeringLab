@@ -37,13 +37,19 @@ namespace BookingLab.Console.Services
                 }
             }
 
-            // all clear, book the appointment
-            int id = Generator.GenerateID();
-            while (meetingRoom.Appointments.Any(a => a.Id == id))
+            // check for having a sooner end time compared to start time
+            if (appointment.StartTime > appointment.EndTime)
             {
-                id = Generator.GenerateID();
+                return false;
             }
-            appointment.Id = id;
+
+            // all clear, book the appointment
+            //int id = Generator.GenerateID();
+            //while (meetingRoom.Appointments.Any(a => a.Id == id))
+            //{
+            //    id = Generator.GenerateID();
+            //}
+            appointment.Guid = Guid.NewGuid().ToString();
             meetingRoom.Appointments.Add(appointment);
             return true;
         }
@@ -62,13 +68,17 @@ namespace BookingLab.Console.Services
             return allMeetings;
         }
 
-        public bool DeleteAppointment(int id, MeetingRoom? meetingRoom)
+        public bool DeleteAppointment(string id, MeetingRoom? meetingRoom, User user)
         {
             if (meetingRoom == null) 
             {
                 return false; 
             }
-            Appointment appointmentToRemove = meetingRoom.Appointments.First(a => a.Id == id);
+            Appointment appointmentToRemove = meetingRoom.Appointments.First(a => a.Guid == id && a.PersonEmail.Equals(user.Email));
+            if (appointmentToRemove == null)
+            {
+                return false;
+            }
             meetingRoom.Appointments.Remove(appointmentToRemove);
             return true;
         }
